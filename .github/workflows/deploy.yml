@@ -48,7 +48,7 @@ jobs:
           protocol: ftps
           # Trailing slashes are required by this action.
           local-dir: ./dist/client/
-          server-dir: public_html/
+          server-dir: /
           # Keeps a manifest on the server so each deploy uploads only changed
           # files instead of re-sending ~11MB of images every time.
           state-name: .ftp-deploy-sync-state.json
