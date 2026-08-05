@@ -1,0 +1,54 @@
+name: Deploy site via FTP
+
+on:
+  push:
+    branches:
+      - main
+  # Lets you re-deploy from the Actions tab without pushing a commit.
+  workflow_dispatch:
+
+# If you push twice quickly, cancel the older run — two concurrent uploads to
+# the same directory would corrupt each other's sync state.
+concurrency:
+  group: deploy-ftp
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Vite 8 requires Node 20.19+; 22 matches what the site builds with locally.
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
+      # Every route is prerendered to HTML, so the whole site is plain files.
+      # dist/client/ is the web root: index.html, about/, services/, contact/,
+      # assets/, favicon.ico and robots.txt.
+      - name: Deploy to FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Explicit FTPS. If your host does not support TLS, change this to
+          # "ftp" — but that sends your password in cleartext.
+          protocol: ftps
+          # Trailing slashes are required by this action.
+          local-dir: ./dist/client/
+          server-dir: public_html/
+          # Keeps a manifest on the server so each deploy uploads only changed
+          # files instead of re-sending ~11MB of images every time.
+          state-name: .ftp-deploy-sync-state.json
