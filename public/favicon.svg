@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Cedar and Sage">
+  <circle cx="16" cy="16" r="16" fill="#334933"/>
+  <path d="M6.67 25.33A16.98 16.98 0 0 1 25.33 6.67A16.98 16.98 0 0 1 6.67 25.33Z" fill="#f9f6ed"/>
+  <path d="M9.09 22.91L22.91 9.09" stroke="#334933" stroke-width="1.15" stroke-linecap="round"/>
+</svg>
