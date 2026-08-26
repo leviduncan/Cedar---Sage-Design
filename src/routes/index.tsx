@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Flower2, Waves, Sparkles, Clock, MapPin, Quote } from "lucide-react";
+import { Flower2, Waves, Sparkles, Clock, MapPin, Leaf } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Reveal } from "@/components/Reveal";
 import { SERVICES } from "@/data/services";
@@ -205,15 +205,14 @@ function Home() {
       <section className="border-t border-border/60 bg-primary py-24 text-primary-foreground">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <Reveal>
-            <Quote className="mx-auto h-8 w-8 opacity-60" />
+            <Leaf className="mx-auto h-8 w-8 opacity-60" />
             <p className="mt-8 font-display text-2xl leading-relaxed sm:text-3xl">
-              “I get massages fairly frequently, and this is one of the best
-              I've ever had. The decor is perfectly soothing and the treatments
-              always leave me feeling like a new person.”
+              An hour with us is an hour for you — unhurried, botanical, and
+              shaped around whatever your body is carrying today.
             </p>
-            <p className="mt-8 text-[0.68rem] tracking-[0.28em] uppercase opacity-70">
-              Emily C. — Guest since 2021
-            </p>
+            <Link to="/contact" className="btn-spa-outline mt-10">
+              Make an Appointment
+            </Link>
           </Reveal>
         </div>
       </section>
